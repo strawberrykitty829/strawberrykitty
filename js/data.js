@@ -1,3 +1,9 @@
+/* ------------------------------------------------------------------
+   All the content of the site lives in this one file.
+   To update a plugin: change its version/text here and replace its
+   cover in img/plugins/. To add a theme: add it below and put its
+   cover in img/themes/.
+------------------------------------------------------------------- */
 window.SITE = {
   name: 'strawberrykitty',
   discord: 'sbkitty',
@@ -62,13 +68,24 @@ window.SITE = {
         { title: 'Your look', text: 'Choose the bubble colours, width and font.' },
         { title: 'Always hidden', text: 'The hiding regex applies to both character and user messages.' },
         { title: 'Languages', text: 'Eight interface languages.' }
+      ] },
+    { slug: 'avatar-switcher', name: 'Avatar Switcher', version: '1.1.0', id: 'com.avatarswitcher.character-images',
+      tagline: 'Avatars per character',
+      alt: 'Avatar Switcher cover',
+      summary: 'Store images for each of your characters and switch between them with a tap, from a personal avatar library per character.',
+      features: [
+        { title: 'Your own library', text: 'Upload as many images as you like for each character, with a built-in crop tool.' },
+        { title: 'Auto-switch', text: 'Tag or describe your images, and after each reply the plugin picks the one that fits the scene.' },
+        { title: 'Image generation', text: 'Optionally create new images with AI, manually or when nothing saved fits.' },
+        { title: 'Group chats', text: 'Works in group chats, in a floating window you can drag.' }
       ] }
   ],
 
   // Themes that come in several colours share one card.
   // dot = colour of the little switch, img = file in img/themes/, hub = Tavo Hub theme id
   themeFamilies: [
-    { key: 'witch', name: 'Witchlight Letters', note: '10 colours', tags: ['dark'], variants: [
+    { key: 'witch', name: 'Witchlight Letters', note: '10 colours', tags: ['dark'],
+      combined: { name: 'Witchlight Letters - All', label: 'All 10 colours in one', hub: '6b04ab97c86a6544709d2624' }, variants: [
       { n: 'Mosswood',       img: 't-mosswood.jpg',        hub: '6abfb3ccd2bd36b61343ed1c', dot: '#262d1f' },
       { n: 'Nightshade',     img: 't-wl-nightshade.jpg',   hub: '6abfb434d2bd36b61343ed1e', dot: '#3a1830' },
       { n: 'Twilight Veil',  img: 't-wl-twilight-veil.jpg',hub: '6abfb4dcd2bd36b61343ed20', dot: '#3a3560' },
@@ -80,11 +97,13 @@ window.SITE = {
       { n: 'Bark & Bramble', img: 't-wl-bark-bramble.jpg', hub: '6abfe7c0d2bd36b61343ed3b', dot: '#3a2417' },
       { n: 'Forest Floor',   img: 't-wl-forest-floor.jpg', hub: '6abfe823d2bd36b61343ed3d', dot: '#4a3c28' }
     ] },
-    { key: 'snap', name: 'Snap', note: '2 looks', tags: ['dark', 'light'], variants: [
+    { key: 'snap', name: 'Snap', note: '2 looks', tags: ['dark', 'light'],
+      combined: { name: 'Snap - combined', label: 'Both looks in one', hub: '6b063e6fc86a6544709d2668' }, variants: [
       { n: 'Snap Light', img: 't-snap-light.jpg', hub: '6ad05b1c5868ec9b751a07b5', dot: '#f4f1ea' },
       { n: 'Snap Dark',  img: 't-snap-dark.jpg',  hub: '6ad05ae85868ec9b751a07b3', dot: '#1a1a1f' }
     ] },
-    { key: 'thorn', name: 'Thorn and Moth', note: '2 looks', tags: ['dark'], variants: [
+    { key: 'thorn', name: 'Thorn and Moth', note: '2 looks', tags: ['dark'],
+      combined: { name: 'Thorn and Moth - combined', label: 'Both looks in one', hub: '6b063b60c86a6544709d2664' }, variants: [
       { n: 'Thorn and Moth',         img: 't-thorn-moth.jpg',       hub: '6ac2e982d2bd36b61343ed75', dot: '#4a4a66' },
       { n: 'Thorn and Moth (solid)', img: 't-thorn-moth-solid.jpg', hub: '6ac2eaadd2bd36b61343ed77', dot: '#262626' }
     ] }
@@ -95,7 +114,9 @@ window.SITE = {
     { name: 'The Night Ledger',  note: '',         img: 't-night-ledger.jpg',      hub: '6ac17255d2bd36b61343ed53', tags: ['dark'] },
     { name: 'Vintage Fantasy',   note: '',         img: 't-vintage.jpg',           hub: '6ad04f315868ec9b751a07ad', tags: ['dark'] },
     { name: 'Ashleaf Patch',     note: 'Animated', img: 't-ashleaf.jpg',           hub: '6ad8d2065868ec9b751a08c6', tags: ['dark', 'animated'] },
-    { name: 'Midnight Downpour', note: 'Animated', img: 't-midnight-downpour.jpg', hub: '6adc0b2c5868ec9b751a097b', tags: ['dark', 'animated'] }
+    { name: 'Midnight Downpour', note: 'Animated', img: 't-midnight-downpour.jpg', hub: '6adc0b2c5868ec9b751a097b', tags: ['dark', 'animated'] },
+    { name: 'The Shadow Accord',       note: '', img: 't-shadow-accord.jpg',       hub: '6b2a45cf01ddd24cf6cda2ad', tags: ['dark'] },
+    { name: 'Petals of the Inner Court', note: '', img: 't-petals-inner-court.jpg', hub: '6b0b6c29f281f6058b937c31', tags: ['dark'] }
   ],
 
   // Regex packs: files in downloads/

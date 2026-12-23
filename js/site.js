@@ -69,7 +69,8 @@
         c.fam.variants.map(function (d, j) {
           return '<button class="dot' + (j === c.idx ? ' on' : '') + '" type="button" data-dot="' + j + '" aria-label="' + esc(d.n) + '" aria-pressed="' + (j === c.idx) + '"><span style="background:' + d.dot + '"></span></button>';
         }).join('') + '</div>' +
-        '<a class="btn ghost small" style="align-self:flex-start" href="' + S.hubTheme + v.hub + '" rel="noopener">Get on Tavo Hub</a></div>';
+        '<a class="btn ghost small" style="align-self:flex-start" href="' + S.hubTheme + v.hub + '" rel="noopener">Get on Tavo Hub</a>' +
+        (c.fam.combined ? '<a class="inline-link" style="font-size:13px;align-self:flex-start;min-height:32px;display:inline-flex;align-items:center" href="' + S.hubTheme + c.fam.combined.hub + '" rel="noopener">' + esc(c.fam.combined.label) + '</a>' : '') + '</div>';
     }
     var s = c.single;
     return '<div class="card theme-card">' +
@@ -85,7 +86,7 @@
   }
   function themeTotal() {
     var n = S.themeSingles.length;
-    S.themeFamilies.forEach(function (f) { n += f.variants.length; });
+    S.themeFamilies.forEach(function (f) { n += f.variants.length + (f.combined ? 1 : 0); });
     return n;
   }
   function mountThemeGrid(container, cards, filter) {
@@ -252,7 +253,7 @@
     var kind = 'Bug';
     var pre = param('item');
     var opts = '<optgroup label="Plugins">' + S.plugins.map(function (p) { return '<option value="' + esc(p.name) + '"' + (p.slug === pre ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</optgroup>' +
-      '<optgroup label="Themes">' + S.themeFamilies.map(function (f) { return '<option>' + esc(f.name) + '</option>'; }).concat(S.themeSingles.map(function (s) { return '<option>' + esc(s.name) + '</option>'; })).join('') + '</optgroup>' +
+      '<optgroup label="Themes">' + S.themeFamilies.map(function (f) { return '<option>' + esc(f.name) + '</option>' + (f.combined ? '<option>' + esc(f.combined.name) + '</option>' : ''); }).concat(S.themeSingles.map(function (s) { return '<option>' + esc(s.name) + '</option>'; })).join('') + '</optgroup>' +
       '<optgroup label="Other"><option>A regex pack</option><option>This website</option><option>Something else</option></optgroup>';
     app.innerHTML = '<div class="wrap"><div class="fb-layout"><div class="fb-side"><h1>Feedback and bugs</h1>' +
       '<p class="lead">Found a bug, or have an idea? Write to me here. It lands straight in my inbox.</p>' +
